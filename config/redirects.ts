@@ -2,6 +2,13 @@ import type { Redirect } from "next/dist/lib/load-custom-routes";
 
 export function buildRedirects(): Redirect[] {
   return [
+    // The old WordPress blog subdomain is retired; send every URL to the home page.
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "blog.perebarcelopsicologo.com" }],
+      destination: "https://perebarcelopsicologo.com/",
+      permanent: true,
+    },
     {
       source: "/blog",
       destination: "/",
